@@ -235,6 +235,7 @@ Tokens expire after **1 hour** — just log in again.
 | Problem | Cause | Fix |
 |---|---|---|
 | `Could NOT connect to MySQL: ECONNREFUSED` | MySQL is not running | XAMPP Control Panel → **Start** MySQL |
+| Postman/API returns **500 Server error** (register/login fail, "Server is running" passes) | MySQL stopped (e.g. after a PC restart) | XAMPP Control Panel → **Start** MySQL, then rerun. No need to restart Node |
 | `ER_BAD_DB_ERROR` | Database not created | Do [step 3](#3-create-the-database) |
 | `ER_ACCESS_DENIED_ERROR` | Wrong MySQL user/password | Fix `DB_USER` / `DB_PASSWORD` in `.env` |
 | `ER_NO_SUCH_TABLE` | Table missing | Re-import `database.sql` |
