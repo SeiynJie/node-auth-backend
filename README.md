@@ -74,7 +74,13 @@ Alternative: click the **SQL** tab, paste the contents of `database.sql`, click 
 ## 4. Get the project and configure it
 
 1. Put the project folder somewhere easy, e.g. `C:\Users\<you>\Desktop\node-auth-backend`
-   (clone it with `git clone <repo-url>` or copy the folder).
+   (copy the folder, or clone it — needs Git from https://git-scm.com/):
+
+```powershell
+git clone https://github.com/SeiynJie/node-auth-backend.git
+cd node-auth-backend
+```
+
 2. Open **PowerShell** inside the project folder.
    Easy way: open the folder in File Explorer, click the address bar, type `powershell`, press Enter.
 3. Install the dependencies (downloads the `node_modules` folder):
