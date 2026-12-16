@@ -192,6 +192,27 @@ and that `createdat` / `updatedat` were filled automatically.
 4. For login, same steps with URL `http://localhost:3000/api/login` and body `{"username":"juan","password":"secret123"}`. Copy the `token` from the response.
 5. For `/api/me`: method **GET**, URL `http://localhost:3000/api/me`, **Authorization** tab → type **Bearer Token** → paste the token → **Send**.
 
+### 6.6 Automated Postman test run (proof that everything works)
+
+`postman_collection.json` contains 8 requests with 17 automatic checks: register, duplicate username,
+missing fields, login, wrong password, profile with token and profile without token.
+The server must be running (`npm start`).
+
+**In the Postman app:**
+1. Open Postman → **Import** (top left) → choose `postman_collection.json` from the project folder.
+2. In the left sidebar, hover over **Node Auth Backend** → click **⋯** → **Run collection**.
+3. Keep the default order and click **Run Node Auth Backend**.
+4. Every check should show green **PASS** (17 passed, 0 failed). Click a request to see its response.
+   The collection makes a new username on every run, so you can run it again as often as you like.
+
+**From the terminal (also creates an HTML report):**
+
+```powershell
+npx -y -p newman -p newman-reporter-htmlextra newman run postman_collection.json -r "cli,htmlextra" --reporter-htmlextra-export test-report.html
+```
+
+Then open `test-report.html` in a browser. It is a dashboard showing every request, response and check.
+
 ---
 
 ## 7. API reference
